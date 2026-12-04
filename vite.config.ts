@@ -5,7 +5,6 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig({
-  base: '/1111111111/',
   });
   return {
     base: command === 'build' ? './' : '/',
