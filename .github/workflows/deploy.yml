@@ -29,18 +29,13 @@ jobs:
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
-      # 自動覆寫有語法錯誤的 vite.config.ts，直接設定好公開網址路徑
-      - name: Fix vite.config.ts
-        run: |
-          cat << 'EOF' > vite.config.ts
-          import { defineConfig } from 'vite';
-          export default defineConfig({
-            base: '/1111111111/',
-          });
-          EOF
+      # 自動修復原本 vite.config.ts 第 47 行多餘的括號，保留原有的 CSS 與外掛設定
+      - name: Fix vite.config.ts syntax
+        run: sed -i 's/}));/});/g' vite.config.ts
 
+      # 打包時直接指定公開網址路徑
       - name: Build
-        run: npm run build
+        run: npm run build -- --base=/1111111111/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
