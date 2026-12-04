@@ -24,18 +24,40 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
-      # 自動修復原本 vite.config.ts 第 47 行多餘的括號，保留原有的 CSS 與外掛設定
-      - name: Fix vite.config.ts syntax
-        run: sed -i 's/}));/});/g' vite.config.ts
+      # 自動生成包含 React 與 Tailwind CSS 的完整設定檔，徹底避開原本壞掉的第 47 行
+      - name: Rebuild clean vite.config.ts
+        run: |
+          node -e '
+            const fs = require("fs");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+            let imports = ["import { defineConfig } from \"vite\";"];
+            let plugins = [];
+            if (deps["@vitejs/plugin-react"]) {
+              imports.push("import react from \"@vitejs/plugin-react\";");
+              plugins.push("react()");
+            }
+            if (deps["@tailwindcss/vite"]) {
+              imports.push("import tailwindcss from \"@tailwindcss/vite\";");
+              plugins.push("tailwindcss()");
+            }
+            const config = `${imports.join("\n")}\n\nexport default defineConfig({\n  base: "/1111111111/",\n  plugins: [${plugins.join(", ")}],\n});\n`;
+            fs.writeFileSync("vite.config.ts", config);
+            console.log("Generated vite.config.ts:\n", config);
+          '
 
-      # 打包時直接指定公開網址路徑
+      # 自動將程式碼中寫死的根目錄圖片路徑（如 /bg.png）補上 /1111111111/ 前綴
+      - name: Fix asset paths
+        run: |
+          find src -type f \( -name "*.tsx" -o -name "*.ts" -o -name "*.css" \) -exec sed -i 's|"/\([^/"]*\.\(png\|jpg\|jpeg\|gif\|svg\|webp\)\)"|"/1111111111/\1"|g' {} +
+
       - name: Build
-        run: npm run build -- --base=/1111111111/
+        run: npm run build
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
