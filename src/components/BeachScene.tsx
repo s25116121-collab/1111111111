@@ -9,6 +9,8 @@ import { PlayTimeBadge } from './RestReminderSystem';
 import { TaiwanTimeBadge } from './TaiwanTimeBadge';
 import { WitchFloatingDialogue } from './WitchFloatingDialogue';
 
+const BEACH_BG_SRC = `${import.meta.env.BASE_URL}assets/aistudio/_________724ddb72.png`;
+
 interface BeachSceneProps {
   equippedOutfit: OutfitItem;
   hasCollar: boolean;
@@ -555,7 +557,7 @@ export const BeachScene: React.FC<BeachSceneProps> = ({
       {/* Uploaded Moonlit Purple Beach Scene Backdrop */}
       <img
         ref={bgImgRef}
-        src="/assets/aistudio/_________724ddb72.png"
+        src={BEACH_BG_SRC}
         alt="月夜海灘場景背景"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
         draggable={false}
@@ -862,7 +864,7 @@ export const BeachScene: React.FC<BeachSceneProps> = ({
             <div className="mx-auto mt-2.5 flex min-h-0 w-fit max-w-full flex-col overflow-hidden rounded-2xl border-4 border-[#fff6e5] bg-[#180d2c] p-1.5 shadow-[0_14px_36px_rgba(0,0,0,0.7)] sm:mt-3 sm:p-2">
               <div className="relative flex min-h-0 items-center justify-center overflow-hidden rounded-xl bg-[#140924]">
                 <img
-                  src={capturedPhotoUrl || '/assets/aistudio/_________724ddb72.png'}
+                  src={capturedPhotoUrl || BEACH_BG_SRC}
                   alt="海灘夜景珍貴回憶相片"
                   className="block h-auto max-h-[40vh] w-auto max-w-full object-contain sm:max-h-[325px]"
                 />
